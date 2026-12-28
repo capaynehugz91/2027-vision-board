@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<!-- saved from url=(0071)https://agent-6b300eadbc65-%2D2027-a-year-of-my-own-making.netlify.app/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A personal 2027 vision board about home, education, financial freedom, family, travel, and live music.">
+  <title>2027-a-year-of-my-own-making</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="./index_files/css2" rel="stylesheet">
+  <style>
+    :root {
+      --plum-deep: #241033;
+      --plum: #3d1c56;
+      --lavender: #b999d6;
+      --cream: #f6f1e9;
+      --black: #0f0d13;
+      --black-soft: #18141f;
+      --gold: #c9a84c;
+      --gold-soft: #e3c97b;
+      --border: rgba(201, 168, 76, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--black);
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.025) 0px,
+          rgba(255, 255, 255, 0.025) 18px,
+          transparent 18px,
+          transparent 36px
+        ),
+        radial-gradient(circle at 20% 10%, rgba(61, 28, 86, 0.55), transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(36, 16, 51, 0.6), transparent 50%);
+      color: var(--cream);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 24px 100px;
+    }
+
+    /* Decorative pinstripe bar */
+    .stripe-bar {
+      height: 10px;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--black),
+        var(--black) 10px,
+        var(--cream) 10px,
+        var(--cream) 16px
+      );
+      border-top: 1px solid var(--gold);
+      border-bottom: 1px solid var(--gold);
+      opacity: 0.85;
+    }
+
+    /* Header / Hero */
+    header {
+      text-align: center;
+      padding: 56px 20px 44px;
+    }
+
+    .eyebrow {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.28em;
+      font-size: 0.8rem;
+      color: var(--gold-soft);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(3.8rem, 9vw, 6.5rem);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--cream) 10%, var(--lavender) 55%, var(--gold-soft) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .byline {
+      font-family: 'Cinzel', serif;
+      font-weight: 500;
+      font-size: clamp(1rem, 2.2vw, 1.3rem);
+      letter-spacing: 0.08em;
+      color: var(--gold-soft);
+      margin-bottom: 14px;
+    }
+
+    .subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.15rem, 2.5vw, 1.6rem);
+      color: var(--lavender);
+      margin-bottom: 22px;
+    }
+
+    .hero-manifesto {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      background: rgba(24, 20, 31, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.98rem;
+      color: var(--cream);
+    }
+
+    .hero-manifesto strong { color: var(--gold-soft); }
+
+    /* Draggable Vision Grid */
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+      gap: 24px;
+      margin-bottom: 56px;
+    }
+
+    .card {
+      background: linear-gradient(160deg, var(--black-soft), var(--plum-deep));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: grab;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55), 0 0 18px rgba(185, 153, 214, 0.18);
+    }
+
+    .card.dragging {
+      opacity: 0.5;
+      cursor: grabbing;
+    }
+
+    .card-visual {
+      height: 210px;
+      position: relative;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: flex-end;
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15, 13, 19, 0.92), rgba(36, 16, 51, 0.25));
+      z-index: 1;
+    }
+
+    .card-visual-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .card-number {
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      color: var(--gold-soft);
+      text-transform: uppercase;
+    }
+
+    /* Card photos (personal and Unsplash) */
+    .bg-home {
+      background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80');
+    }
+    .bg-edu {
+      background-image: url('https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=900&q=80');
+    }
+    .bg-finance {
+      background-image: url('https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=900&q=80');
+    }
+    .bg-paisleigh {
+      background-image: url('/images/family.jpg');
+      background-position: center 30%;
+    }
+    /* Dark photo: use a lighter overlay so faces stay visible */
+    .bg-paisleigh::after {
+      background: linear-gradient(to top, rgba(15, 13, 19, 0.8), rgba(15, 13, 19, 0) 45%);
+    }
+    .bg-travel {
+      background-image: url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80');
+    }
+    .bg-self {
+      background-image: url('/images/concert.jpg');
+      background-position: center 12%;
+    }
+    /* Keep faces in frame when cards are one wide column */
+    @media (min-width: 440px) and (max-width: 760px) {
+      .card-visual { height: auto; aspect-ratio: 7 / 4; }
+    }
+
+    .card-body {
+      padding: 20px 22px 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--cream);
+      letter-spacing: 0.02em;
+    }
+
+    .card-tagline {
+      font-size: 0.85rem;
+      color: var(--gold-soft);
+      font-weight: 500;
+    }
+
+    .card-scene {
+      font-size: 0.92rem;
+      color: rgba(246, 241, 233, 0.86);
+    }
+
+    .card-detail {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(185, 153, 214, 0.25);
+      font-size: 0.82rem;
+      color: var(--lavender);
+      font-style: italic;
+    }
+
+    /* Interactive Trackers Section */
+    .trackers {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      margin-bottom: 52px;
+    }
+
+    .panel {
+      background: rgba(24, 20, 31, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+    }
+
+    .panel h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      color: var(--gold-soft);
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .panel-sub {
+      font-size: 0.84rem;
+      color: var(--lavender);
+      margin-bottom: 18px;
+    }
+
+    .progress-wrap {
+      background: rgba(255, 255, 255, 0.08);
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--lavender), var(--gold));
+      transition: width 0.3s ease;
+    }
+
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .checklist label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      color: var(--cream);
+    }
+
+    .checklist input[type="checkbox"] {
+      accent-color: var(--gold);
+      width: 17px;
+      height: 17px;
+      margin-top: 3px;
+      cursor: pointer;
+    }
+
+    .checklist input:checked + span {
+      text-decoration: line-through;
+      opacity: 0.55;
+    }
+
+    .music-quote {
+      margin-top: 18px;
+      padding: 12px 14px;
+      border-left: 3px solid var(--gold);
+      background: rgba(61, 28, 86, 0.35);
+      font-size: 0.84rem;
+      font-style: italic;
+      color: var(--cream);
+    }
+
+    /* Footer Manifesto */
+    footer {
+      text-align: center;
+      padding: 40px 24px;
+      background: linear-gradient(135deg, rgba(36, 16, 51, 0.8), rgba(15, 13, 19, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    footer p.quote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.2rem, 2.6vw, 1.65rem);
+      color: var(--cream);
+      max-width: 720px;
+      margin: 0 auto 12px;
+    }
+
+    footer span.signoff {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.16em;
+      font-size: 0.82rem;
+      color: var(--gold-soft);
+      text-transform: uppercase;
+    }
+
+    /* Floating Spotify Widget (Copyright-Safe) */
+    .spotify-dock {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .spotify-toggle {
+      background: rgba(24, 20, 31, 0.95);
+      color: var(--gold-soft);
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .spotify-toggle:hover {
+      background: var(--plum);
+      transform: translateY(-2px);
+    }
+
+    .spotify-frame-wrap {
+      display: none;
+      background: var(--black-soft);
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
+      width: 312px;
+    }
+
+    .spotify-frame-wrap.open { display: block; }
+  </style>
+</head>
+<body>
+  <div class="stripe-bar"></div>
+
+  <div class="container">
+    <header>
+      <div class="eyebrow">2027 Vision Board · A Year of Pride, Purpose &amp; Possibility</div>
+      <h1>2027</h1>
+      <div class="byline">Envisioned by <span style="white-space: nowrap">Collette Payne</span></div>
+      <div class="subtitle">I’m finally living, not just surviving.</div>
+      <div class="hero-manifesto">
+        <strong>She never gave up</strong>—and she raised two pretty amazing humans along the way.
+        By December 31, 2027, I want to look at my life and say I never let anything keep me down,
+        I built financial breathing room, and I am genuinely proud of myself and my kids.
+      </div>
+    </header>
+
+    <!-- 6 Theme Cards -->
+    <section class="board-grid" id="boardGrid">
+      <article class="card" draggable="true" tabindex="0" role="group" aria-roledescription="reorderable vision card" data-id="home" aria-label="Our Forever Home. Press Alt + Arrow Left or Alt + Arrow Right to move this card.">
+        <div class="card-visual bg-home" id="vis-home">
+          <div class="card-visual-content">
+            <span class="card-number">01 · Foundation</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <h2>Our Forever Home</h2>
+          <div class="card-tagline">Poolside mornings &amp; a private wing for Mom.</div>
+          <p class="card-scene">A peaceful, settled home with room for Dominiq and Paisleigh to thrive, a pool for summer memories, and a dedicated wing where Mom has her own space.</p>
+          <div class="card-detail">Stability, comfort, and a place to finally breathe.</div>
+        </div>
+      </article>
+
+      <article class="card" draggable="true" tabindex="0" role="group" aria-roledescription="reorderable vision card" data-id="education" aria-label="Education &amp; Accomplishment. Press Alt + Arrow Left or Alt + Arrow Right to move this card.">
+        <div class="card-visual bg-edu" id="vis-education">
+          <div class="card-visual-content">
+            <span class="card-number">02 · Momentum</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <h2>Education &amp; Accomplishment</h2>
+          <div class="card-tagline">SNHU BSBA · Taking 3 classes to cross the finish line faster.</div>
+          <p class="card-scene">Completing my healthcare electives, choosing between Revenue Cycle Analysis and Billing Compliance, and lining up the right certification (AAPC CPC, AHIMA CCS, or HFMA CRCR).</p>
+          <div class="card-detail">Every late night brings me closer to a life with more choices.</div>
+        </div>
+      </article>
+
+      <article class="card" draggable="true" tabindex="0" role="group" aria-roledescription="reorderable vision card" data-id="finance" aria-label="Financial Breathing Room. Press Alt + Arrow Left or Alt + Arrow Right to move this card.">
+        <div class="card-visual bg-finance" id="vis-finance">
+          <div class="card-visual-content">
+            <span class="card-number">03 · Freedom</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <h2>Financial Breathing Room</h2>
+          <div class="card-tagline">Remote career · Dream car paid in full.</div>
+          <p class="card-scene">Bills paid without that knot in my stomach, savings growing, and working remotely in a career that lets me be present for my family—with no car payment hanging over my head.</p>
+          <div class="card-detail">Paid in full is the ultimate luxury.</div>
+        </div>
+      </article>
+
+      <article class="card" draggable="true" tabindex="0" role="group" aria-roledescription="reorderable vision card" data-id="family" aria-label="Dominiq &amp; Paisleigh. Press Alt + Arrow Left or Alt + Arrow Right to move this card.">
+        <div class="card-visual bg-paisleigh" id="vis-family">
+          <div class="card-visual-content">
+            <span class="card-number">04 · Motherhood</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <h2>Dominiq &amp; Paisleigh</h2>
+          <div class="card-tagline">My greatest accomplishment will always be my kids.</div>
+          <p class="card-scene">Watching Paisleigh shine and grow confident in gymnastics, cheering on Dominiq, and standing back proud of the two well-behaved, awesome humans I’ve raised as a single mom.</p>
+          <div class="card-detail">No instruction manual—just grit, love, and showing up.</div>
+        </div>
+      </article>
+
+      <article class="card" draggable="true" tabindex="0" role="group" aria-roledescription="reorderable vision card" data-id="travel" aria-label="Passport Stamped. Press Alt + Arrow Left or Alt + Arrow Right to move this card.">
+        <div class="card-visual bg-travel" id="vis-travel">
+          <div class="card-visual-content">
+            <span class="card-number">05 · Adventure</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <h2>Passport Stamped</h2>
+          <div class="card-tagline">First international trip outside the U.S.</div>
+          <p class="card-scene">Boarding a flight out of the country with Dominiq and Paisleigh, soaking in new places, taking way too many photos, and building memories that belong strictly to us.</p>
+          <div class="card-detail">Seeing the world together instead of just wishing for it.</div>
+        </div>
+      </article>
+
+      <article class="card" draggable="true" tabindex="0" role="group" aria-roledescription="reorderable vision card" data-id="self" aria-label="Choosing Myself &amp; Live Music. Press Alt + Arrow Left or Alt + Arrow Right to move this card.">
+        <div class="card-visual bg-self" id="vis-self">
+          <div class="card-visual-content">
+            <span class="card-number">06 · Joy &amp; Music</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <h2>Choosing Myself &amp; Live Music</h2>
+          <div class="card-tagline">Genuine happiness · Live loud · Feel alive.</div>
+          <p class="card-scene">More concerts (chasing that Jon Pardi high), spinning the Miranda Lambert 20th anniversary vinyl, and laughing about riding the elevator down to the first floor with Brantley Gilbert (and his bodyguard) at the 50th ACM Awards.</p>
+          <div class="card-detail">Country in my soul. Rock in my attitude. R&amp;B in my feelings. Hip-hop when the occasion calls for it.</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Trackers -->
+    <section class="trackers">
+      <div class="panel">
+        <h3>2027 Accomplishment Checklist</h3>
+        <div class="panel-sub">Progress toward a lighter, freer year</div>
+        <div class="progress-wrap"><div class="progress-bar" id="goalProgress" style="width: 0%;"></div></div>
+        <ul class="checklist" id="goalList">
+          <li><label><input type="checkbox" data-key="g1"><span>Keep strong momentum taking 3 SNHU classes/term</span></label></li>
+          <li><label><input type="checkbox" data-key="g2"><span>Complete healthcare electives &amp; pick my career path</span></label></li>
+          <li><label><input type="checkbox" data-key="g3"><span>Choose &amp; begin my concurrent certification (CPC/CCS/CRCR)</span></label></li>
+          <li><label><input type="checkbox" data-key="g4"><span>Build emergency savings &amp; financial breathing room</span></label></li>
+          <li><label><input type="checkbox" data-key="g5"><span>Plan our first international trip with Dominiq &amp; Paisleigh</span></label></li>
+          <li><label><input type="checkbox" data-key="g6"><span>Celebrate Paisleigh’s gymnastics milestones</span></label></li>
+          <li><label><input type="checkbox" data-key="g7"><span>Do something purely for my own happiness every month</span></label></li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h3>2027 Concert Bucket List</h3>
+        <div class="panel-sub">Already checked off history: Jon Pardi (all-time fave), Eric Church, Lainey Wilson, Josh Turner, Blake Shelton, Chris Stapleton, Midland &amp; the 50th Annual ACM Awards (rode the elevator down with Brantley Gilbert)</div>
+        <div class="progress-wrap"><div class="progress-bar" id="concertProgress" style="width: 0%;"></div></div>
+        <ul class="checklist" id="concertList">
+          <li><label><input type="checkbox" data-key="c1"><span>Morgan Wallen</span></label></li>
+          <li><label><input type="checkbox" data-key="c2"><span>HARDY</span></label></li>
+          <li><label><input type="checkbox" data-key="c3"><span>Parker McCollum</span></label></li>
+          <li><label><input type="checkbox" data-key="c4"><span>Kane Brown</span></label></li>
+          <li><label><input type="checkbox" data-key="c5"><span>Miranda Lambert (special tribute show)</span></label></li>
+          <li><label><input type="checkbox" data-key="c6"><span>1 outdoor country festival or spontaneous concert road trip</span></label></li>
+        </ul>
+        <div class="music-quote">
+          “Some songs don’t just play in the background. They help you find your way back to yourself.”
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p class="quote">“I don’t just want to hear more music. I want to feel more alive.”</p>
+      <span class="signoff">2027 — A Year of My Own Making</span>
+    </footer>
+  </div>
+
+  <!-- Copyright-Safe Spotify Mini-Player Dock -->
+  <div class="spotify-dock">
+    <div class="spotify-frame-wrap" id="spotifyWrap">
+      <!-- Replace the playlist ID below with any Spotify track or playlist embed you like -->
+      <iframe data-testid="embed-iframe" style="border-radius:12px" src="./index_files/58RtoJLiHRA1xJZYXfEAMd.html" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </div>
+    <button class="spotify-toggle" onclick="toggleSpotify()">♪ Soundtrack</button>
+  </div>
+
+  <div class="stripe-bar"></div>
+
+  <script>
+    // Spotify Dock Toggle
+    function toggleSpotify() {
+      document.getElementById('spotifyWrap').classList.toggle('open');
+    }
+
+    // Drag & Drop + keyboard card reordering.
+    const grid = document.getElementById('boardGrid');
+    let draggedCard = null;
+
+    function safeGet(key) {
+      try { return localStorage.getItem(key); } catch (err) { return null; }
+    }
+
+    function safeSet(key, value) {
+      try { localStorage.setItem(key, value); } catch (err) { /* Keep the current session usable. */ }
+    }
+
+    function attachDragListeners(card) {
+      card.setAttribute('aria-label', `${card.querySelector('h2').textContent}. Press Alt + Arrow Left or Alt + Arrow Right to move this card.`);
+
+      card.addEventListener('dragstart', () => {
+        draggedCard = card;
+        setTimeout(() => card.classList.add('dragging'), 0);
+      });
+
+      card.addEventListener('dragend', () => {
+        card.classList.remove('dragging');
+        draggedCard = null;
+        saveOrder();
+      });
+
+      card.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        if (draggedCard && draggedCard !== card) {
+          const cards = [...grid.querySelectorAll('.card')];
+          const draggedIdx = cards.indexOf(draggedCard);
+          const targetIdx = cards.indexOf(card);
+          if (draggedIdx < targetIdx) {
+            grid.insertBefore(draggedCard, card.nextSibling);
+          } else {
+            grid.insertBefore(draggedCard, card);
+          }
+        }
+      });
+
+      card.addEventListener('keydown', (e) => {
+        if (!e.altKey || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+        e.preventDefault();
+        const cards = [...grid.querySelectorAll('.card')];
+        const index = cards.indexOf(card);
+        const nextIndex = e.key === 'ArrowLeft' ? index - 1 : index + 1;
+        if (nextIndex < 0 || nextIndex >= cards.length) return;
+
+        if (e.key === 'ArrowLeft') {
+          grid.insertBefore(card, cards[nextIndex]);
+        } else {
+          grid.insertBefore(cards[nextIndex], card);
+        }
+        saveOrder();
+        card.focus();
+      });
+    }
+
+    document.querySelectorAll('.card').forEach(attachDragListeners);
+
+    function saveOrder() {
+      const order = [...grid.querySelectorAll('.card')].map(c => c.dataset.id);
+      safeSet('vb2027_order', JSON.stringify(order));
+    }
+
+    function restoreOrder() {
+      const saved = safeGet('vb2027_order');
+      if (!saved) return;
+      try {
+        const order = JSON.parse(saved);
+        if (!Array.isArray(order)) return;
+        order.forEach(id => {
+          const card = grid.querySelector(`.card[data-id="${id}"]`);
+          if (card) grid.appendChild(card);
+        });
+      } catch (err) {
+        // Ignore an invalid saved order and keep the default layout.
+      }
+    }
+
+    // Checklists & Progress Bars
+    function updateProgress(listId, barId) {
+      const boxes = document.querySelectorAll(`#${listId} input[type="checkbox"]`);
+      const checked = [...boxes].filter(b => b.checked).length;
+      const pct = boxes.length ? Math.round((checked / boxes.length) * 100) : 0;
+      document.getElementById(barId).style.width = pct + '%';
+    }
+
+    function initChecklists() {
+      document.querySelectorAll('.checklist input[type="checkbox"]').forEach(box => {
+        const key = 'vb2027_' + box.dataset.key;
+        box.checked = safeGet(key) === 'true';
+        box.addEventListener('change', () => {
+          safeSet(key, box.checked);
+          updateProgress('goalList', 'goalProgress');
+          updateProgress('concertList', 'concertProgress');
+        });
+      });
+      updateProgress('goalList', 'goalProgress');
+      updateProgress('concertList', 'concertProgress');
+    }
+
+    restoreOrder();
+    initChecklists();
+  </script>
+
+<script async="" src="./index_files/ar" data-netlify-deploy-id="6b30151290ef9118a6efba84" data-netlify-site-id="3f34e616-8b62-4162-9f84-c8fa1c375405" data-agent-runner-id="6b300eadbc6532923c3a3789"></script>
+<script async="" src="./index_files/hud" data-nf-variant="owner-private" data-netlify-site-id="3f34e616-8b62-4162-9f84-c8fa1c375405" data-app-host="app.netlify.com"></script>
+<iframe id="nl-hud-frame" title="Netlify" style="position: fixed; bottom: 0px; right: 0px; border: 0px; margin: 0px; padding: 0px; background: none; color-scheme: dark; z-index: 2147483645; width: 572px; height: 78px; clip-path: path(&quot;M 3 3 H 559 V 65 H 3 Z&quot;);" data-nl-ready="1" src="./index_files/saved_resource.html"></iframe></body></html>
